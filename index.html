@@ -5,60 +5,487 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generador de propuestas</title>
 <style>
-:root{--ink:#172033;--muted:#667085;--line:#e4e7ec;--brand:#3157d5;--soft:#f4f6fb;--green:#087443;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:3}.brand{font-size:18px;font-weight:800}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.layout{max-width:1450px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:minmax(340px,470px) minmax(420px,1fr);gap:22px;align-items:start}.panel,.preview-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px #1720330a}.panel{padding:20px}.panel h1{font-size:21px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}.section-title{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:#475467;font-weight:800;margin:20px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:11px}.field label{display:block;font-size:12px;font-weight:700;color:#475467;margin-bottom:5px}input,textarea,select{width:100%;border:1px solid #d0d5dd;border-radius:8px;padding:10px 11px;font:inherit;color:var(--ink);background:#fff}textarea{min-height:76px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #c7d2fe;border-color:var(--brand)}.items-head,.item-row{display:grid;grid-template-columns:minmax(120px,1fr) 72px 104px 34px;gap:7px;align-items:center}.items-head{font-size:11px;color:var(--muted);font-weight:700;margin:0 0 5px}.item-row{margin-bottom:7px}.item-row input{padding:8px;font-size:13px}.item-row .remove{width:34px;height:36px;border:0;border-radius:8px;background:#fff1f0;color:var(--red);font-size:18px;cursor:pointer}.btn{border:0;border-radius:9px;padding:10px 14px;font:700 13px system-ui;cursor:pointer;transition:.15s}.btn:hover{filter:brightness(.96)}.primary{background:var(--brand);color:white}.secondary{background:#eef2ff;color:#263d9a}.neutral{background:#f2f4f7;color:#344054}.danger{background:#fff1f0;color:var(--red)}.small{padding:8px 11px}.item-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 14px}.saved{display:flex;gap:8px;align-items:center}.saved select{min-width:180px;max-width:270px}.notice{font-size:12px;color:var(--muted);margin-top:9px}.preview-wrap{padding:20px;position:sticky;top:84px}.preview-label{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;color:var(--muted);font-size:12px;font-weight:700}.paper{width:100%;max-width:850px;min-height:950px;margin:auto;padding:58px 62px;background:#fff;border:1px solid #eaecf0;box-shadow:0 2px 12px #1018280d;color:#182230}.paper-head{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid var(--brand);padding-bottom:22px;margin-bottom:27px}.company{font-size:24px;font-weight:850;letter-spacing:-.03em;overflow-wrap:anywhere}.company-detail{font-size:12px;color:#667085;margin-top:7px;white-space:pre-line}.proposal-tag{text-align:right;color:var(--brand);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.12em}.proposal-no{font-size:13px;color:#475467;margin-top:7px}.paper h2{font-size:30px;line-height:1.15;margin:0 0 22px;letter-spacing:-.035em;overflow-wrap:anywhere}.meta{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 0 25px}.meta-label{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:#667085;font-weight:800;margin-bottom:5px}.meta-value{font-size:14px;font-weight:650;white-space:pre-line;overflow-wrap:anywhere}.intro{white-space:pre-line;font-size:14px;line-height:1.7;color:#344054;margin:0 0 25px}.table{width:100%;border-collapse:collapse;margin:14px 0 17px;font-size:13px}.table th{text-align:left;background:#f4f6fb;color:#475467;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:11px 9px}.table td{padding:12px 9px;border-bottom:1px solid #eaecf0;vertical-align:top}.table th:not(:first-child),.table td:not(:first-child){text-align:right;white-space:nowrap}.totals{width:min(320px,100%);margin-left:auto;font-size:13px}.total-row{display:flex;justify-content:space-between;padding:7px 0;color:#475467}.total-row.grand{border-top:2px solid var(--ink);margin-top:5px;padding-top:12px;font-size:17px;font-weight:850;color:var(--ink)}.block-title{font-size:13px;font-weight:800;margin:28px 0 7px}.terms{white-space:pre-line;color:#475467;font-size:12px;line-height:1.65}.paper-footer{border-top:1px solid var(--line);margin-top:38px;padding-top:13px;color:#98a2b3;font-size:10px;display:flex;justify-content:space-between;gap:10px}.empty{color:#98a2b3;font-style:italic}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#101828;color:white;padding:11px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:.2s;z-index:6}.toast.show{opacity:1}.tax-field{display:none}.tax-field.show{display:block}
+:root{--ink:#172033;--muted:#667085;--line:#e4e7ec;--brand:#3157d5;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5fa;color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:3}
+.brand{font-size:18px;font-weight:800}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.layout{max-width:1450px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:minmax(340px,470px) minmax(420px,1fr);gap:22px;align-items:start}
+.panel,.preview-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px #1720330a}
+.panel{padding:20px}
+.panel h1{font-size:21px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.section-title{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:#475467;font-weight:800;margin:20px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12px;font-weight:700;color:#475467;margin-bottom:5px}
+input,textarea,select{width:100%;border:1px solid #d0d5dd;border-radius:8px;padding:10px 11px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #c7d2fe;border-color:var(--brand)}
+.items-head,.item-row{display:grid;grid-template-columns:minmax(120px,1fr) 72px 104px 34px;gap:7px;align-items:center}
+.items-head{font-size:11px;color:var(--muted);font-weight:700;margin:0 0 5px}
+.item-row{margin-bottom:7px}
+.item-row input{padding:8px;font-size:13px}
+.item-row .remove{width:34px;height:36px;border:0;border-radius:8px;background:#fff1f0;color:var(--red);font-size:18px;cursor:pointer}
+.btn{border:0;border-radius:9px;padding:10px 14px;font:700 13px system-ui;cursor:pointer}
+.btn:hover{filter:brightness(.96)}
+.primary{background:var(--brand);color:white}
+.secondary{background:#eef2ff;color:#263d9a}
+.neutral{background:#f2f4f7;color:#344054}
+.danger{background:#fff1f0;color:var(--red)}
+.small{padding:8px 11px}
+.item-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 14px}
+.saved{display:flex;gap:8px;align-items:center}
+.saved select{min-width:180px;max-width:270px}
+.notice{font-size:12px;color:var(--muted);margin-top:9px}
+.preview-wrap{padding:20px;position:sticky;top:84px}
+.preview-label{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;color:var(--muted);font-size:12px;font-weight:700}
+.paper{width:100%;max-width:850px;min-height:950px;margin:auto;padding:58px 62px;background:#fff;border:1px solid #eaecf0;box-shadow:0 2px 12px #1018280d;color:#182230}
+.paper-head{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid var(--brand);padding-bottom:22px;margin-bottom:27px}
+.company{font-size:24px;font-weight:850;letter-spacing:-.03em;overflow-wrap:anywhere}
+.company-detail{font-size:12px;color:#667085;margin-top:7px;white-space:pre-line}
+.proposal-tag{text-align:right;color:var(--brand);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.proposal-no{font-size:13px;color:#475467;margin-top:7px}
+.paper h2{font-size:30px;line-height:1.15;margin:0 0 22px;letter-spacing:-.035em;overflow-wrap:anywhere}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 0 25px}
+.meta-label{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:#667085;font-weight:800;margin-bottom:5px}
+.meta-value{font-size:14px;font-weight:650;white-space:pre-line;overflow-wrap:anywhere}
+.intro{white-space:pre-line;font-size:14px;line-height:1.7;color:#344054;margin:0 0 25px}
+.table{width:100%;border-collapse:collapse;margin:14px 0 17px;font-size:13px}
+.table th{text-align:left;background:#f4f6fb;color:#475467;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:11px 9px}
+.table td{padding:12px 9px;border-bottom:1px solid #eaecf0;vertical-align:top}
+.table th:not(:first-child),.table td:not(:first-child){text-align:right;white-space:nowrap}
+.totals{width:min(320px,100%);margin-left:auto;font-size:13px}
+.total-row{display:flex;justify-content:space-between;padding:7px 0;color:#475467}
+.total-row.grand{border-top:2px solid var(--ink);margin-top:5px;padding-top:12px;font-size:17px;font-weight:850;color:var(--ink)}
+.block-title{font-size:13px;font-weight:800;margin:28px 0 7px}
+.terms{white-space:pre-line;color:#475467;font-size:12px;line-height:1.65}
+.paper-footer{border-top:1px solid var(--line);margin-top:38px;padding-top:13px;color:#98a2b3;font-size:10px;display:flex;justify-content:space-between;gap:10px}
+.empty{color:#98a2b3;font-style:italic}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#101828;color:white;padding:11px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:.2s;z-index:6}
+.toast.show{opacity:1}
+.tax-field{display:none}
+.tax-field.show{display:block}
 @media(max-width:950px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}.paper{min-height:0;padding:35px 30px}}
-@media(max-width:520px){.topbar{align-items:flex-start;flex-direction:column}.grid2{grid-template-columns:1fr}.paper{padding:24px 18px}.paper-head{flex-direction:column}.proposal-tag{text-align:left}.meta{grid-template-columns:1fr}.items-head,.item-row{grid-template-columns:minmax(90px,1fr) 54px 85px 30px;gap:4px}.items-head{font-size:9px}.item-row input{font-size:12px;padding:8px 5px}.item-row .remove{width:30px}}
-@media print{@page{size:A4;margin:15mm}body{background:#fff}.topbar,.panel,.preview-label,.notice{display:none!important}.layout{display:block;max-width:none;margin:0;padding:0}.preview-wrap{border:0;box-shadow:none;padding:0}.paper{border:0;box-shadow:none;max-width:none;min-height:0;padding:0;width:100%;color:#172033}.paper-head{border-color:#3157d5}.table th{background:#f1f3f9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.paper-footer{margin-top:28px}tr,.totals,.meta,.paper-head{break-inside:avoid}}
+@media(max-width:520px){
+.topbar{align-items:flex-start;flex-direction:column}
+.grid2{grid-template-columns:1fr}
+.paper{padding:24px 18px}
+.paper-head{flex-direction:column}
+.proposal-tag{text-align:left}
+.meta{grid-template-columns:1fr}
+.items-head,.item-row{grid-template-columns:minmax(90px,1fr) 54px 85px 30px;gap:4px}
+.items-head{font-size:9px}
+.item-row input{font-size:12px;padding:8px 5px}
+.item-row .remove{width:30px}
+}
+@media print{
+@page{size:A4;margin:15mm}
+body{background:#fff}
+.topbar,.panel,.preview-label,.notice{display:none!important}
+.layout{display:block;max-width:none;margin:0;padding:0}
+.preview-wrap{border:0;box-shadow:none;padding:0}
+.paper{border:0;box-shadow:none;max-width:none;min-height:0;padding:0;width:100%;color:#172033}
+.paper-head{border-color:#3157d5}
+.table th{background:#f1f3f9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paper-footer{margin-top:28px}
+tr,.totals,.meta,.paper-head{break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="brand">Propuestas · Generador</div><div class="top-actions"><button class="btn neutral" onclick="newProposal()">Nueva</button><button class="btn secondary" onclick="saveProposal()">Guardar</button><button class="btn primary" onclick="downloadPDF()">Descargar PDF</button></div></header>
+<header class="topbar">
+  <div class="brand">Propuestas · Generador</div>
+  <div class="top-actions">
+    <button type="button" class="btn neutral" id="newBtn">Nueva</button>
+    <button type="button" class="btn secondary" id="saveBtn">Guardar</button>
+    <button type="button" class="btn primary" id="pdfBtn">Descargar PDF</button>
+  </div>
+</header>
+
 <main class="layout">
 <section class="panel">
-<h1>Armá tu propuesta</h1><p class="sub">Completá los datos y mirá la propuesta actualizada a la derecha.</p>
-<div class="saved"><select id="savedSelect" aria-label="Propuestas guardadas"><option value="">Propuestas guardadas…</option></select><button class="btn neutral small" onclick="loadSelected()">Abrir</button><button class="btn danger small" onclick="deleteSelected()" title="Eliminar propuesta">×</button></div>
-<div class="section-title">Tu negocio</div>
-<div class="field"><label for="company">Nombre del negocio o profesional</label><input id="company" placeholder="Ej.: Instituto del Centro" data-bind="company"></div>
-<div class="grid2"><div class="field"><label for="companyContact">Contacto</label><input id="companyContact" placeholder="Teléfono, email o web" data-bind="companyContact"></div><div class="field"><label for="proposalNo">N.º de propuesta</label><input id="proposalNo" placeholder="PROP-001" data-bind="proposalNo"></div></div>
-<div class="section-title">Propuesta</div>
-<div class="field"><label for="title">Título</label><input id="title" placeholder="Ej.: Propuesta de capacitación" data-bind="title"></div>
-<div class="grid2"><div class="field"><label for="client">Preparada para</label><input id="client" placeholder="Nombre del cliente" data-bind="client"></div><div class="field"><label for="clientContact">Contacto del cliente</label><input id="clientContact" placeholder="Empresa, email, etc." data-bind="clientContact"></div></div>
-<div class="grid2"><div class="field"><label for="date">Fecha</label><input type="date" id="date" data-bind="date"></div><div class="field"><label for="validUntil">Válida hasta</label><input type="date" id="validUntil" data-bind="validUntil"></div></div>
-<div class="field"><label for="intro">Presentación / alcance</label><textarea id="intro" placeholder="Contá brevemente qué proponés y qué necesidad resuelve…" data-bind="intro"></textarea></div>
-<div class="section-title">Servicios o productos</div>
-<div class="items-head"><span>Descripción</span><span>Cant.</span><span>Precio unit.</span><span></span></div><div id="items"></div>
-<div class="item-actions"><button class="btn secondary small" onclick="addItem()">＋ Agregar ítem</button><span style="font-size:11px;color:#667085">Importes en $</span></div>
-<div class="grid2"><div class="field"><label for="discount">Descuento (%)</label><input type="number" id="discount" min="0" max="100" step="0.01" placeholder="0" data-bind="discount"></div><div class="field"><label for="currency">Moneda</label><select id="currency" data-bind="currency"><option value="ARS">Pesos argentinos (ARS)</option><option value="USD">Dólares (USD)</option><option value="UYU">Pesos uruguayos (UYU)</option><option value="CLP">Pesos chilenos (CLP)</option><option value="MXN">Pesos mexicanos (MXN)</option><option value="EUR">Euros (EUR)</option></select></div></div>
-<div class="grid2"><div class="field"><label for="taxEnabled">Impuestos</label><select id="taxEnabled" data-bind="taxEnabled"><option value="no">No agregar impuesto</option><option value="yes">Agregar impuesto (%)</option></select></div><div class="field tax-field" id="taxField"><label for="taxRate">Tasa de impuesto (%)</label><input type="number" id="taxRate" min="0" step="0.01" placeholder="21" data-bind="taxRate"></div></div>
-<div class="section-title">Condiciones</div><div class="field"><label for="terms">Vigencia, forma de pago y notas</label><textarea id="terms" placeholder="Ej.: Validez de 15 días. Forma de pago: 50% al confirmar y 50% al finalizar." data-bind="terms"></textarea></div>
-<p class="notice">Se guarda en este navegador y dispositivo. Para PDF, tocá “Descargar PDF” y elegí “Guardar como PDF” en la ventana de impresión.</p>
+  <h1>Armá tu propuesta</h1>
+  <p class="sub">Completá los datos y mirá la propuesta actualizada a la derecha.</p>
+
+  <div class="saved">
+    <select id="savedSelect" aria-label="Propuestas guardadas">
+      <option value="">Propuestas guardadas…</option>
+    </select>
+    <button type="button" class="btn neutral small" id="openBtn">Abrir</button>
+    <button type="button" class="btn danger small" id="deleteBtn" title="Eliminar propuesta">×</button>
+  </div>
+
+  <div class="section-title">Tu negocio</div>
+  <div class="field">
+    <label for="company">Nombre del negocio o profesional</label>
+    <input id="company" placeholder="Ej.: Instituto del Centro">
+  </div>
+  <div class="grid2">
+    <div class="field">
+      <label for="companyContact">Contacto</label>
+      <input id="companyContact" placeholder="Teléfono, email o web">
+    </div>
+    <div class="field">
+      <label for="proposalNo">N.º de propuesta</label>
+      <input id="proposalNo" placeholder="PROP-001">
+    </div>
+  </div>
+
+  <div class="section-title">Propuesta</div>
+  <div class="field">
+    <label for="title">Título</label>
+    <input id="title" placeholder="Ej.: Propuesta de capacitación">
+  </div>
+  <div class="grid2">
+    <div class="field">
+      <label for="client">Preparada para</label>
+      <input id="client" placeholder="Nombre del cliente">
+    </div>
+    <div class="field">
+      <label for="clientContact">Contacto del cliente</label>
+      <input id="clientContact" placeholder="Empresa, email, etc.">
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="field">
+      <label for="date">Fecha</label>
+      <input type="date" id="date">
+    </div>
+    <div class="field">
+      <label for="validUntil">Válida hasta</label>
+      <input type="date" id="validUntil">
+    </div>
+  </div>
+  <div class="field">
+    <label for="intro">Presentación / alcance</label>
+    <textarea id="intro" placeholder="Contá brevemente qué proponés y qué necesidad resuelve…"></textarea>
+  </div>
+
+  <div class="section-title">Servicios o productos</div>
+  <div class="items-head">
+    <span>Descripción</span><span>Cant.</span><span>Precio unit.</span><span></span>
+  </div>
+  <div id="items"></div>
+  <div class="item-actions">
+    <button type="button" class="btn secondary small" id="addItemBtn">＋ Agregar ítem</button>
+    <span style="font-size:11px;color:#667085">Importes en la moneda seleccionada</span>
+  </div>
+
+  <div class="grid2">
+    <div class="field">
+      <label for="discount">Descuento (%)</label>
+      <input type="number" id="discount" min="0" max="100" step="0.01" placeholder="0">
+    </div>
+    <div class="field">
+      <label for="currency">Moneda</label>
+      <select id="currency">
+        <option value="ARS">Pesos argentinos (ARS)</option>
+        <option value="USD">Dólares (USD)</option>
+        <option value="UYU">Pesos uruguayos (UYU)</option>
+        <option value="CLP">Pesos chilenos (CLP)</option>
+        <option value="MXN">Pesos mexicanos (MXN)</option>
+        <option value="EUR">Euros (EUR)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="field">
+      <label for="taxEnabled">Impuestos</label>
+      <select id="taxEnabled">
+        <option value="no">No agregar impuesto</option>
+        <option value="yes">Agregar impuesto (%)</option>
+      </select>
+    </div>
+    <div class="field tax-field" id="taxField">
+      <label for="taxRate">Tasa de impuesto (%)</label>
+      <input type="number" id="taxRate" min="0" step="0.01" placeholder="21">
+    </div>
+  </div>
+
+  <div class="section-title">Condiciones</div>
+  <div class="field">
+    <label for="terms">Vigencia, forma de pago y notas</label>
+    <textarea id="terms" placeholder="Ej.: Validez de 15 días. Forma de pago: 50% al confirmar y 50% al finalizar."></textarea>
+  </div>
+  <p class="notice">Las propuestas se guardan en este navegador y dispositivo. Para PDF, elegí “Guardar como PDF” en la ventana de impresión.</p>
 </section>
-<section class="preview-wrap"><div class="preview-label"><span>VISTA PREVIA</span><span>Se adapta a una hoja A4</span></div><article class="paper" id="paper"></article></section>
-</main><div class="toast" id="toast"></div>
+
+<section class="preview-wrap">
+  <div class="preview-label"><span>VISTA PREVIA</span><span>Formato A4</span></div>
+  <article class="paper" id="paper"></article>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-const $=id=>document.getElementById(id);let items=[{description:'',quantity:1,price:''}];let currentId=null;
-const bindFields=['company','companyContact','proposalNo','title','client','clientContact','date','validUntil','intro','discount','currency','taxEnabled','taxRate','terms'];
-function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function val(id){return $(id).value.trim()}
-function readData(){let data={};bindFields.forEach(k=>data[k]=$(k).value);data.items=items;return data}
-function fillData(d){bindFields.forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});items=Array.isArray(d.items)&&d.items.length?d.items:[{description:'',quantity:1,price:''}];currentId=d.id||null;renderItems();render();updateTax()}
-function fmt(value){const currency=val('currency')||'ARS';try{return new Intl.NumberFormat('es-AR',{style:'currency',currency,maximumFractionDigits:2}).format(Number(value)||0)}catch{return '$ '+(Number(value)||0).toLocaleString('es-AR')}}
-function formatDate(s){if(!s)return '—';const [y,m,d]=s.split('-');return `\({d}/\){m}/${y}`}
-function addItem(data={description:'',quantity:1,price:''}){items.push(data);renderItems();render()}
-function renderItems(){const box=\(('items');box.innerHTML='';items.forEach((it,i)=>{const row=document.createElement('div');row.className='item-row';row.innerHTML=`<input aria-label="Descripción" placeholder="Servicio o producto" value="\){escapeHtml(it.description)}" data-i="\({i}" data-k="description"><input aria-label="Cantidad" type="number" min="0" step="any" value="\){escapeHtml(it.quantity??1)}" data-i="\({i}" data-k="quantity"><input aria-label="Precio unitario" type="number" min="0" step="any" placeholder="0" value="\){escapeHtml(it.price)}" data-i="\({i}" data-k="price"><button class="remove" title="Quitar ítem" data-remove="\){i}">×</button>`;box.appendChild(row)});box.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{items[Number(el.dataset.i)][el.dataset.k]=el.value;render()}));box.querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',()=>{items.splice(Number(el.dataset.remove),1);if(!items.length)items=[{description:'',quantity:1,price:''}];renderItems();render()}))}
-function render(){const data=readData();const subtotal=items.reduce((s,x)=>s+(Number(x.quantity)||0)*(Number(x.price)||0),0);const discount=Math.min(100,Math.max(0,Number(data.discount)||0));const discountAmt=subtotal*discount/100;const afterDiscount=subtotal-discountAmt;const tax=data.taxEnabled==='yes'?afterDiscount*(Number(data.taxRate)||0)/100:0;const total=afterDiscount+tax;const itemRows=items.filter(x=>x.description||Number(x.price)).map(x=>`<tr><td>\({escapeHtml(x.description||'Ítem')}</td><td>\){escapeHtml(x.quantity||0)}</td><td>\({fmt(x.price)}</td><td>\){fmt((Number(x.quantity)||0)*(Number(x.price)||0))}</td></tr>`).join('');\(('paper').innerHTML=`<div class="paper-head"><div><div class="company">\){escapeHtml(data.company||'Tu negocio')}</div><div class="company-detail">\({escapeHtml(data.companyContact||'')}</div></div><div class="proposal-tag">Propuesta comercial<div class="proposal-no">\){escapeHtml(data.proposalNo||'')}</div></div></div><h2>\({escapeHtml(data.title||'Propuesta')}</h2><div class="meta"><div><div class="meta-label">Preparada para</div><div class="meta-value">\){escapeHtml(data.client||'Cliente')}<br>\({escapeHtml(data.clientContact||'')}</div></div><div><div class="meta-label">Fecha · Validez</div><div class="meta-value">\){formatDate(data.date)} · \({data.validUntil?`Válida hasta \){formatDate(data.validUntil)}`:'Sin fecha límite'}</div></div></div>\({data.intro?`<div class="intro">\){escapeHtml(data.intro)}</div>`:''}<div class="block-title">Detalle de la propuesta</div><table class="table"><thead><tr><th>Descripción</th><th>Cant.</th><th>Precio unit.</th><th>Importe</th></tr></thead><tbody>\({itemRows||'<tr><td class="empty" colspan="4">Agregá servicios o productos en el formulario.</td></tr>'}</tbody></table><div class="totals"><div class="total-row"><span>Subtotal</span><strong>\){fmt(subtotal)}</strong></div>\({discount>0?`<div class="total-row"><span>Descuento (\){discount}%)</span><strong>− \({fmt(discountAmt)}</strong></div>`:''}\){tax>0?`<div class="total-row"><span>Impuestos (\({Number(data.taxRate)||0}%)</span><strong>\){fmt(tax)}</strong></div>`:''}<div class="total-row grand"><span>Total</span><span>\({fmt(total)}</span></div></div>\){data.terms?`<div class="block-title">Condiciones y notas</div><div class="terms">\({escapeHtml(data.terms)}</div>`:''}<div class="paper-footer"><span>\){escapeHtml(data.company||'Propuesta comercial')}</span><span>${escapeHtml(data.proposalNo||'')}</span></div>`;}
-function updateTax(){$('taxField').classList.toggle('show',val('taxEnabled')==='yes')}
-function showToast(text){const t=$('toast');t.textContent=text;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function getSaved(){try{return JSON.parse(localStorage.getItem('zapiaProposals')||'[]')}catch{return []}}
-function refreshSaved(selectId=''){const sel=\(('savedSelect');const saved=getSaved();sel.innerHTML='<option value="">Propuestas guardadas…</option>'+saved.map(x=>`<option value="\){escapeHtml(x.id)}">\({escapeHtml(x.title||'Sin título')} · \){escapeHtml(x.client||'Sin cliente')} · ${escapeHtml(formatDate(x.updatedAt?.slice(0,10)||''))}</option>`).join('');if(selectId)sel.value=selectId}
-function saveProposal(){const data=readData();if(!data.title&&!data.client&&!items.some(x=>x.description)){showToast('Completá al menos un título, cliente o ítem.');return}const saved=getSaved();const id=currentId||('p'+Date.now());const record={...data,id,updatedAt:new Date().toISOString()};const idx=saved.findIndex(x=>x.id===id);if(idx>=0)saved[idx]=record;else saved.unshift(record);try{localStorage.setItem('zapiaProposals',JSON.stringify(saved));currentId=id;refreshSaved(id);showToast('Propuesta guardada en este navegador.')}catch(e){showToast('No se pudo guardar; el almacenamiento del navegador está lleno.')}}
-function loadSelected(){const id=$('savedSelect').value;const obj=getSaved().find(x=>x.id===id);if(!obj){showToast('Elegí una propuesta guardada.');return}fillData(obj);refreshSaved(id);showToast('Propuesta abierta.')}
-function deleteSelected(){const id=$('savedSelect').value;if(!id){showToast('Elegí una propuesta para eliminar.');return}if(!confirm('¿Eliminar esta propuesta guardada?'))return;localStorage.setItem('zapiaProposals',JSON.stringify(getSaved().filter(x=>x.id!==id)));if(currentId===id)currentId=null;refreshSaved();showToast('Propuesta eliminada.')}
-function newProposal(){if(!confirm('¿Empezar una propuesta nueva? Los cambios no guardados se perderán.'))return;bindFields.forEach(k=>\((k).value='');\)('date').value=today();\(('currency').value='ARS';\)('taxEnabled').value='no';items=[{description:'',quantity:1,price:''}];currentId=null;renderItems();updateTax();render();window.scrollTo({top:0,behavior:'smooth'})}
-function downloadPDF(){render();window.print()}
-bindFields.forEach(k=>\((k).addEventListener('input',()=>{if(k==='taxEnabled')updateTax();render()}));bindFields.forEach(k=>\)(k).addEventListener('change',()=>{if(k==='taxEnabled')updateTax();render()}));$('date').value=today();renderItems();render();refreshSaved();
+(function(){
+'use strict';
+
+const $=id=>document.getElementById(id);
+const fieldIds=['company','companyContact','proposalNo','title','client','clientContact','date','validUntil','intro','discount','currency','taxEnabled','taxRate','terms'];
+let items=[{description:'',quantity:'1',price:''}];
+let currentId=null;
+
+function today(){
+  const d=new Date();
+  return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function fieldData(){
+  const d={};
+  fieldIds.forEach(id=>d[id]=$(id).value);
+  d.items=items.map(x=>({...x}));
+  return d;
+}
+
+function money(n){
+  const cur=$('currency').value||'ARS';
+  try{
+    return new Intl.NumberFormat('es-AR',{
+      style:'currency',currency:cur,maximumFractionDigits:2
+    }).format(Number(n)||0);
+  }catch{
+    return '$ '+(Number(n)||0).toLocaleString('es-AR');
+  }
+}
+
+function dateText(s){
+  if(!s)return '—';
+  const [y,m,d]=s.split('-');
+  return d+'/'+m+'/'+y;
+}
+
+function renderItems(){
+  const box=$('items');
+  box.replaceChildren();
+
+  items.forEach((item,i)=>{
+    const row=document.createElement('div');
+    row.className='item-row';
+    row.innerHTML=
+      '<input aria-label="Descripción" placeholder="Servicio o producto" value="'+esc(item.description)+'" data-index="'+i+'" data-key="description">'+
+      '<input aria-label="Cantidad" type="number" min="0" step="any" value="'+esc(item.quantity??'1')+'" data-index="'+i+'" data-key="quantity">'+
+      '<input aria-label="Precio unitario" type="number" min="0" step="any" placeholder="0" value="'+esc(item.price)+'" data-index="'+i+'" data-key="price">'+
+      '<button type="button" class="remove" aria-label="Quitar ítem" data-remove="'+i+'">×</button>';
+    box.appendChild(row);
+  });
+}
+
+function render(){
+  const d=fieldData();
+  const subtotal=items.reduce((s,x)=>s+(Number(x.quantity)||0)*(Number(x.price)||0),0);
+  const disc=Math.min(100,Math.max(0,Number(d.discount)||0));
+  const discAmount=subtotal*disc/100;
+  const base=subtotal-discAmount;
+  const tax=d.taxEnabled==='yes'?base*(Number(d.taxRate)||0)/100:0;
+  const total=base+tax;
+
+  const rows=items
+    .filter(x=>x.description||Number(x.price))
+    .map(x=>'<tr><td>'+esc(x.description||'Ítem')+'</td><td>'+esc(x.quantity||0)+'</td><td>'+money(x.price)+'</td><td>'+money((Number(x.quantity)||0)*(Number(x.price)||0))+'</td></tr>')
+    .join('');
+
+  $('paper').innerHTML=
+    '<div class="paper-head"><div><div class="company">'+esc(d.company||'Tu negocio')+'</div><div class="company-detail">'+esc(d.companyContact||'')+'</div></div><div class="proposal-tag">Propuesta comercial<div class="proposal-no">'+esc(d.proposalNo||'')+'</div></div></div>'+
+    '<h2>'+esc(d.title||'Propuesta')+'</h2>'+
+    '<div class="meta"><div><div class="meta-label">Preparada para</div><div class="meta-value">'+esc(d.client||'Cliente')+'<br>'+esc(d.clientContact||'')+'</div></div><div><div class="meta-label">Fecha · Validez</div><div class="meta-value">'+dateText(d.date)+' · '+(d.validUntil?'Válida hasta '+dateText(d.validUntil):'Sin fecha límite')+'</div></div></div>'+
+    (d.intro?'<div class="intro">'+esc(d.intro)+'</div>':'')+
+    '<div class="block-title">Detalle de la propuesta</div>'+
+    '<table class="table"><thead><tr><th>Descripción</th><th>Cant.</th><th>Precio unit.</th><th>Importe</th></tr></thead><tbody>'+
+    (rows||'<tr><td class="empty" colspan="4">Agregá servicios o productos en el formulario.</td></tr>')+
+    '</tbody></table>'+
+    '<div class="totals"><div class="total-row"><span>Subtotal</span><strong>'+money(subtotal)+'</strong></div>'+
+    (disc>0?'<div class="total-row"><span>Descuento ('+disc+'%)</span><strong>− '+money(discAmount)+'</strong></div>':'')+
+    (tax>0?'<div class="total-row"><span>Impuestos ('+(Number(d.taxRate)||0)+'%)</span><strong>'+money(tax)+'</strong></div>':'')+
+    '<div class="total-row grand"><span>Total</span><span>'+money(total)+'</span></div></div>'+
+    (d.terms?'<div class="block-title">Condiciones y notas</div><div class="terms">'+esc(d.terms)+'</div>':'')+
+    '<div class="paper-footer"><span>'+esc(d.company||'Propuesta comercial')+'</span><span>'+esc(d.proposalNo||'')+'</span></div>';
+}
+
+function toast(msg){
+  const t=$('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2300);
+}
+
+function savedList(){
+  try{return JSON.parse(localStorage.getItem('zapiaProposals')||'[]')}
+  catch(e){return []}
+}
+
+function refreshSaved(id){
+  const sel=$('savedSelect');
+  sel.innerHTML='<option value="">Propuestas guardadas…</option>';
+
+  savedList().forEach(x=>{
+    const o=document.createElement('option');
+    o.value=x.id;
+    o.textContent=(x.title||'Sin título')+' · '+(x.client||'Sin cliente')+' · '+dateText((x.updatedAt||'').slice(0,10));
+    sel.appendChild(o);
+  });
+
+  if(id)sel.value=id;
+}
+
+function save(){
+  const d=fieldData();
+
+  if(!d.title&&!d.client&&!items.some(x=>x.description)){
+    toast('Completá un título, cliente o ítem antes de guardar.');
+    return;
+  }
+
+  const list=savedList();
+  const id=currentId||('p'+Date.now());
+  const record={...d,id,updatedAt:new Date().toISOString()};
+  const index=list.findIndex(x=>x.id===id);
+
+  if(index>=0)list[index]=record;
+  else list.unshift(record);
+
+  try{
+    localStorage.setItem('zapiaProposals',JSON.stringify(list));
+    currentId=id;
+    refreshSaved(id);
+    toast('Propuesta guardada.');
+  }catch(e){
+    toast('No se pudo guardar: el almacenamiento del navegador está lleno.');
+  }
+}
+
+function openSaved(){
+  const id=$('savedSelect').value;
+  const d=savedList().find(x=>x.id===id);
+
+  if(!d){
+    toast('Elegí una propuesta guardada.');
+    return;
+  }
+
+  fieldIds.forEach(k=>{
+    if(d[k]!==undefined)$(k).value=d[k];
+  });
+
+  items=Array.isArray(d.items)&&d.items.length
+    ? d.items
+    : [{description:'',quantity:'1',price:''}];
+
+  currentId=d.id;
+  renderItems();
+  updateTax();
+  render();
+  toast('Propuesta abierta.');
+}
+
+function deleteSaved(){
+  const id=$('savedSelect').value;
+
+  if(!id){
+    toast('Elegí una propuesta para eliminar.');
+    return;
+  }
+
+  if(!confirm('¿Eliminar esta propuesta guardada?'))return;
+
+  localStorage.setItem(
+    'zapiaProposals',
+    JSON.stringify(savedList().filter(x=>x.id!==id))
+  );
+
+  if(currentId===id)currentId=null;
+  refreshSaved();
+  toast('Propuesta eliminada.');
+}
+
+function newProposal(){
+  if(!confirm('¿Empezar una propuesta nueva? Los cambios no guardados se perderán.'))return;
+
+  fieldIds.forEach(k=>$(k).value='');
+  $('date').value=today();
+  $('currency').value='ARS';
+  $('taxEnabled').value='no';
+  items=[{description:'',quantity:'1',price:''}];
+  currentId=null;
+  renderItems();
+  updateTax();
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateTax(){
+  \(('taxField').classList.toggle('show',\)('taxEnabled').value==='yes');
+}
+
+/* El botón agrega una fila y enfoca su campo de descripción. */
+$('addItemBtn').addEventListener('click',function(){
+  items.push({description:'',quantity:'1',price:''});
+  renderItems();
+  render();
+
+  const rows=$('items').querySelectorAll('.item-row');
+  const last=rows[rows.length-1];
+
+  if(last){
+    last.querySelector('[data-key="description"]').focus();
+    last.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+});
+
+/* Actualiza los datos del ítem sin quitar el foco del campo. */
+$('items').addEventListener('input',function(e){
+  const el=e.target;
+  if(!el.matches('input[data-index][data-key]'))return;
+
+  const i=Number(el.dataset.index);
+  if(items[i]){
+    items[i][el.dataset.key]=el.value;
+    render();
+  }
+});
+
+/* Elimina la fila del ítem seleccionado. */
+$('items').addEventListener('click',function(e){
+  const b=e.target.closest('[data-remove]');
+  if(!b)return;
+
+  items.splice(Number(b.dataset.remove),1);
+  if(!items.length)items=[{description:'',quantity:'1',price:''}];
+  renderItems();
+  render();
+});
+
+fieldIds.forEach(id=>{
+  if(id==='taxEnabled')$(id).addEventListener('change',updateTax);
+  $(id).addEventListener('input',render);
+  $(id).addEventListener('change',render);
+});
+
+$('newBtn').addEventListener('click',newProposal);
+$('saveBtn').addEventListener('click',save);
+$('pdfBtn').addEventListener('click',()=>{
+  render();
+  window.print();
+});
+$('openBtn').addEventListener('click',openSaved);
+$('deleteBtn').addEventListener('click',deleteSaved);
+
+$('date').value=today();
+renderItems();
+render();
+refreshSaved();
+updateTax();
+})();
 </script>
 </body>
 </html>
